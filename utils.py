@@ -12,7 +12,7 @@ from transformers import (
 )
 from transformers.trainer_utils import PredictionOutput
 from datasets import Dataset, load_dataset, load_metric
-from logTrainer import LogTrainer, LogTrainer_Bi, LogTrainer_Bi_SGD, LogTrainer_LoRA_SAM
+from logTrainer import LogTrainer, LogTrainer_BiLoRA, LogTrainer_LoRA_SAM
 import logging
 from peft import PeftModel
 from data import load_alpaca
@@ -272,10 +272,8 @@ def train_text_to_text_model(
                   real_batch_size)
 
     TrainingArgumentsClass = CustomSeq2SeqTrainingArguments
-    if kwargs.get("lora_type", None) == "bi_lora_sgd":
-        TrainerClass = LogTrainer_Bi_SGD
-    elif "bi_lora" in kwargs.get("lora_type", None):
-        TrainerClass = LogTrainer_Bi
+    if "bi_lora" in kwargs.get("lora_type", None):
+        TrainerClass = LogTrainer_BiLoRA
     elif kwargs.get("lora_type", None) == "sam":
         TrainerClass = LogTrainer_LoRA_SAM
     elif kwargs.get("lora_type", None) == "vanilla":

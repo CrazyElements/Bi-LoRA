@@ -457,7 +457,7 @@ class _BiLoraAdamSGD(torch.optim.Optimizer):
         d2.add_(g2, alpha=-sgd_lr)
 
 
-class LogTrainer_Bi_SGD(LogTrainer_Bi):
+class LogTrainer_BiLoRA(LogTrainer_Bi):
     """Bi-LoRA: AdamW for lora1, SGD ascent for lora2.
 
     Uses _BiLoraAdamSGD — gradient clipping, AMP unscale, lr scheduler,

@@ -1,0 +1,11 @@
+name: google-t5/t5-base
+type: ConditionalGeneration
+epochs: 10
+per_device_batch_size: 32
+real_batch_size: 32
+bf16: true
+eval_epochs: 1
+early_stopping_patience: 1e8
+max_length: 128
+logging_steps: 1
+learning_rate: 5e-4

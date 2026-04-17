@@ -1,5 +1,7 @@
 # Bi-LoRA: Efficient Sharpness-Aware Minimization for Fine-tuning Large-Scale Models (ICLR 2026)
 
+Our code framework is built upon [LoRA-GA](https://github.com/Outsider565/LoRA-GA).
+
 Implementation of **Bi-LoRA**. Bi-LoRA augments standard LoRA with an auxiliary low-rank branch that performs an explicit ascent step in parameter space. The primary branch (`lora1`) is optimized for task adaptation, while the decoupled auxiliary branch (`lora2`) models bounded adversarial perturbations in a broader space for sharpness-aware training. Together, they yield a practical single-step descent-ascent approximation to SAM, improving generalization without the double-forward overhead of standard SAM.
 
 <p align="center">
